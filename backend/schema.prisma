@@ -1,0 +1,90 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = 5
+  binaryTargets        = ["native", "debian-openssl-3.0.x"]
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  publicKey String   @unique // Freighter address
+  role      Role     @default(TENANT)
+  
+  properties Property[] @relation("LandlordProperties")
+  applications Application[]
+  agreements RentalAgreement[] @relation("TenantAgreements")
+  messagesSent Message[] @relation("MessagesSent")
+  messagesReceived Message[] @relation("MessagesReceived")
+  
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  LANDLORD
+  TENANT
+}
+
+model Property {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  images      String[]
+  rent        Float
+  deposit     Float
+  
+  landlordId  Int
+  landlord    User     @relation("LandlordProperties", fields: [landlordId], references: [id])
+  
+  agreements  RentalAgreement[]
+  applications Application[]
+  
+  createdAt   DateTime @default(now())
+}
+
+model RentalAgreement {
+  id              Int      @id @default(autoincrement())
+  agreementId     Int?     @unique // The on-chain agreement ID from the factory
+  contractId      String?  // The Factory contract ID
+  
+  propertyId      Int
+  property        Property @relation(fields: [propertyId], references: [id])
+  
+  tenantId        Int
+  tenant          User     @relation("TenantAgreements", fields: [tenantId], references: [id])
+  
+  status          String   @default("PENDING")
+  
+  createdAt       DateTime @default(now())
+}
+
+model Application {
+  id          Int      @id @default(autoincrement())
+  propertyId  Int
+  property    Property @relation(fields: [propertyId], references: [id])
+  
+  tenantId    Int
+  tenant      User     @relation(fields: [tenantId], references: [id])
+  
+  status      String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  
+  createdAt   DateTime @default(now())
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  content     String
+  
+  senderId    Int
+  sender      User     @relation("MessagesSent", fields: [senderId], references: [id])
+  
+  receiverId  Int
+  receiver    User     @relation("MessagesReceived", fields: [receiverId], references: [id])
+  
+  createdAt   DateTime @default(now())
+}
