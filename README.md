@@ -79,7 +79,7 @@ The script will automatically write the deployed Contract ID to your frontend an
 
 Initialize the Python backend and connect to PostgreSQL:
 
-1. Create a `backend/.env` file and add your NeonDB `DATABASE_URL` and `RENTAL_CONTRACT_ID`.
+1. Create a `backend/.env` file and add your NeonDB `DATABASE_URL` and `RENTAL_CAZWNWGEGEKFH5XNJB53ALSDEGER4DPYHVBFSFVNRXQXEBHNP7GOZNFD`.
 
 ```bash
 cd backend
@@ -125,7 +125,7 @@ python main.py
 ```
 
 ### Vercel (Frontend)
-When deploying the frontend to Vercel, ensure you add the necessary environment variables (`NEXT_PUBLIC_RENTAL_CONTRACT_ID`, `NEXT_PUBLIC_BACKEND_URL`, etc.) in the Vercel dashboard.
+When deploying the frontend to Vercel, ensure you add the necessary environment variables (`NEXT_PUBLIC_RENTAL_CAZWNWGEGEKFH5XNJB53ALSDEGER4DPYHVBFSFVNRXQXEBHNP7GOZNFD`, `NEXT_PUBLIC_BACKEND_URL`, etc.) in the Vercel dashboard.
 
 ---
 
